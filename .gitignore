@@ -1,0 +1,37 @@
+# 환경변수
+.env
+.env.local
+.env.*.local
+
+# 의존성
+node_modules/
+.pnpm-store/
+
+# 빌드 결과물
+.next/
+dist/
+build/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 에디터
+.vscode/
+.idea/
+
+# Expo
+.expo/
+package-lock.json
+
+# Supabase CLI 로컬 상태 (링크된 프로젝트 ref 등 — 머신마다 다름)
+.temp/
+.branches/
+tsconfig.tsbuildinfo
+
+# 서비스 전 내부 검증용 더미 데이터 시드/정리 스크립트 — 로컬에서만 사용, 저장소에는 안 올림
+apps/web/scripts/
+
+# 내부 전달용 문서 (시스템 문서, 사용설명서 등) — 저장소에는 안 올림
+docs/

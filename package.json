@@ -1,0 +1,8 @@
+{
+  "name": "math-qa-assistant",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web dev"
+  },
+  "packageManager": "pnpm@10.33.2"
+}

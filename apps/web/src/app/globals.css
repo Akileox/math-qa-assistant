@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography"; /* Tailwind v4 plugin syntax */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #F7F7F7;
+  --foreground: #171717;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+}
+
+@theme inline { /* Tailwind v4 theme syntax */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes toast-slide-in {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* 질의응답 답변 수식의 부호(+, −, ±)를 진하게 — 분수 속에서 흐리게 보이던 문제 (선생님 요청) */
+.katex .qna-sign {
+  -webkit-text-stroke: 0.06em currentColor;
+}
+
+/* 답변 글 수식: 글 속 식은 중간에서 줄이 끊기지 않게, 따로 뺀 식은 왼쪽 정렬·좁은 화면에선 옆으로 밀어 보기 */
+.prose .katex {
+  white-space: nowrap;
+}
+.prose .katex-display {
+  text-align: left;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.6em 0;
+  padding: 0.1em 0;
+}
+.prose .katex-display > .katex {
+  text-align: left;
+}
+
+/* 답변 글 수식: 거듭제곱근 ∛, ∜의 왼쪽 위 숫자가 너무 작아 안 보이던 문제 (선생님 요청) — KaTeX 기본 0.5em을 키운다 */
+.prose .katex .root .sizing.reset-size6.size1 {
+  font-size: 0.75em;
+}
